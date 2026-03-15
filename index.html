@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<!--
+  TAJ MAHAL RESTAURANT - Website
+  BILDER: exterior.jpg, interior1.jpg (HERO), interior2-4.jpg, food1.jpg (Ueber uns), food2.jpg (Galerie)
+  MUSIK: music.mp3 in denselben Ordner legen
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/avif" href="Logo.avif">
+  <link rel="apple-touch-icon" href="Logo.avif">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Taj Mahal - Authentisches indisches Restaurant in Poing.">
+  <title>Taj Mahal - Indisches Restaurant Poing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#FDFAF6;--bg2:#F5EFE5;--bg3:#EDE4D4;
+      --text:#1C1208;--muted:#7A6C58;
+      --gold:#A86820;--gold-l:#C4882A;--gold-glow:rgba(168,104,32,.18);
+      --border:rgba(168,104,32,.18);
+      --nav-h:68px;--radius:2px;--tr:.3s ease;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden}
+    img{max-width:100%;display:block} a{color:inherit;text-decoration:none}
+
+    .section-label{display:block;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+    h2.title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:400;letter-spacing:.04em;line-height:1.15;margin-bottom:1rem}
+    .divider{width:48px;height:1px;background:var(--gold);margin-bottom:2.5rem;opacity:.55}
+    .divider.center{margin-left:auto;margin-right:auto}
+
+    .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.6rem;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:all var(--tr);cursor:pointer;border:none;white-space:nowrap}
+    .btn-primary{background:var(--gold);color:#fff}
+    .btn-primary:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 6px 24px var(--gold-glow)}
+    .btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(28,18,8,.25)}
+    .btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+    .btn-ghost-inv{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+    .btn-ghost-inv:hover{border-color:#fff;background:rgba(255,255,255,.1);transform:translateY(-2px)}
+    .btn-lg{padding:.95rem 2.2rem;font-size:.82rem}
+
+    #nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);background:rgba(253,250,246,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:background var(--tr),box-shadow var(--tr)}
+    #nav.solid{background:rgba(253,250,246,.97);box-shadow:0 1px 20px rgba(168,104,32,.08)}
+    .nav-logo{flex-shrink:0;display:flex;align-items:center}
+    .nav-logo img{height:38px;width:auto;display:block}
+    .nav-links{display:flex;gap:2.2rem;list-style:none}
+    .nav-links a{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color var(--tr)}
+    .nav-links a:hover{color:var(--gold)}
+    .nav-actions{display:flex;gap:.6rem}
+    .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+    .burger span{display:block;width:22px;height:1.5px;background:var(--text);transition:all .28s ease;transform-origin:center}
+    .burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+    .burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+    #drawer{position:fixed;inset:0 0 0 auto;width:min(320px,100vw);background:var(--bg);border-left:1px solid var(--border);z-index:800;display:flex;flex-direction:column;padding:calc(var(--nav-h) + 2rem) 2rem 2rem;gap:.2rem;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+    #drawer.open{transform:translateX(0)}
+    .nav-item{font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.85rem 0;border-bottom:1px solid var(--border);transition:color var(--tr)}
+    .nav-item:hover{color:var(--gold)}
+    .drawer-btns{margin-top:2rem;display:flex;flex-direction:column;gap:.7rem}
+
+    .section{padding:clamp(4rem,9vw,7rem) 0}
+    .inner{max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,5vw,4rem)}
+    .section-header{text-align:center;margin-bottom:clamp(2.5rem,5vw,4rem)}
+
+    @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+
+    #hero{position:relative;height:100svh;min-height:580px;display:flex;align-items:flex-end;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background-color:#2a1f12;background-image:url('interior1.jpg');background-size:cover;background-position:center 45%;will-change:transform}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(15,10,5,.94) 0%,rgba(15,10,5,.78) 32%,rgba(15,10,5,.28) 62%,rgba(15,10,5,.04) 100%),linear-gradient(to top,rgba(15,10,5,.55) 0%,transparent 38%)}
+    .hero-content{position:relative;z-index:1;padding:0 clamp(1.5rem,7vw,7rem) clamp(3rem,7vh,6rem);max-width:680px}
+    .hero-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem;opacity:0;animation:riseIn .9s ease .3s forwards}
+    .hero-eyebrow-line{width:36px;height:1px;background:var(--gold-l);flex-shrink:0}
+    .hero-eyebrow span{font-size:.63rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-l)}
+    .hero-logo-img{height:clamp(60px,11vw,115px);width:auto;max-width:none;margin-bottom:1.6rem;opacity:0;animation:riseIn 1s ease .55s forwards;filter:drop-shadow(0 3px 20px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(168,104,32,.25))}
+    .hero-sub{font-size:.75rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:2.8rem;opacity:0;animation:riseIn .9s ease .85s forwards}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:riseIn .9s ease 1.05s forwards}
+    .hero-scroll{position:absolute;bottom:2rem;right:clamp(1.5rem,4vw,4rem);opacity:0;animation:fadeIn 1s ease 1.7s forwards;display:flex;flex-direction:column;align-items:center;gap:6px}
+    .hero-scroll span{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);writing-mode:vertical-rl}
+    .hero-scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold-l),transparent);animation:pulse 2s ease infinite}
+
+    .info-bar{background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.4rem clamp(1.5rem,5vw,4rem);display:flex;justify-content:center;gap:clamp(2rem,5vw,5rem);flex-wrap:wrap}
+    .info-item{display:flex;flex-direction:column;align-items:center;gap:.2rem;text-align:center}
+    .info-item strong{font-size:.8rem;font-weight:600;letter-spacing:.06em;color:var(--text)}
+    .info-item small{font-size:.7rem;color:var(--muted);letter-spacing:.04em}
+
+    #about{background:var(--bg)}
+    .about-grid{display:flex;flex-direction:column;gap:3rem;max-width:680px}
+    .about-text p{font-size:.95rem;color:var(--muted);line-height:1.95;margin-bottom:1.4rem}
+    .about-img{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--border)}
+    .about-img img{width:auto;max-width:100%;height:auto;max-height:480px;display:block;margin:0 auto;transition:transform .65s ease}
+    .about-img:hover img{transform:scale(1.02)}
+
+    #menu{background:var(--bg2)}
+    .menu-tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
+    .mtab{padding:.5rem 1.1rem;font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;border-radius:var(--radius);transition:all var(--tr);font-family:'Inter',sans-serif}
+    .mtab:hover{color:var(--gold);border-color:var(--gold)}
+    .mtab.active{background:var(--gold);border-color:var(--gold);color:#fff}
+    .menu-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);max-width:1000px;margin:0 auto}
+    .mi{background:var(--bg);padding:1.3rem 1.5rem;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;transition:background var(--tr)}
+    .mi:hover{background:var(--bg2)}
+    .mi-left{display:flex;gap:.9rem;align-items:flex-start;flex:1;min-width:0}
+    .mi-num{font-size:.65rem;color:var(--muted);letter-spacing:.06em;padding-top:.15rem;flex-shrink:0}
+    .mi-name{font-size:.88rem;font-weight:500;color:var(--text);margin-bottom:.2rem}
+    .mi-desc{font-size:.75rem;color:var(--muted);line-height:1.5}
+    .mi-price{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:500;color:var(--gold);flex-shrink:0;white-space:nowrap}
+    .mi-badge{display:inline-block;font-size:.58rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .45rem;border-radius:2px;color:#fff;margin-left:.5rem;vertical-align:middle}
+    .menu-incl{text-align:center;font-size:.75rem;color:var(--muted);letter-spacing:.04em;margin-top:1.5rem;font-style:italic}
+    .menu-pdf-wrap{text-align:center;margin-top:2.5rem}
+
+    .map-cta-section{background:var(--bg3)}
+    .map-cta-wrap{display:flex;gap:4rem;align-items:center}
+    .map-cta-text{flex:0 0 340px}
+    .map-wrap{flex:1;min-width:260px;height:300px;overflow:hidden;border-radius:var(--radius);border:1px solid var(--border)}
+    .map-wrap iframe{width:100%;height:100%;border:none;filter:sepia(.2) contrast(.92) brightness(1.06)}
+
+    /* ── Atmospheric Strip ── */
+    .atmo-strip{position:relative;height:58vh;min-height:360px;overflow:hidden}
+    .atmo-strip-bg{position:absolute;inset:0;background-image:url('interior1_mobile.jpg');background-size:cover;background-position:center 32%}
+    .atmo-strip-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(15,10,5,.05) 0%,rgba(15,10,5,.6) 100%)}
+    .atmo-strip-inner{position:absolute;bottom:0;left:0;right:0;padding:2.5rem clamp(1.5rem,5vw,4rem) 3rem;text-align:center}
+    .atmo-strip-inner .section-label{color:rgba(255,255,255,.65);margin-bottom:1rem}
+    .atmo-strip-inner p{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3.5vw,2.8rem);color:#fff;font-weight:300;letter-spacing:.1em;font-style:italic;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+
+    /* ── Gallery Slideshow ── */
+    #gallery{background:var(--bg);padding:0}
+    .gallery-slide-wrap{position:relative;width:100%;height:82vh;min-height:480px;overflow:hidden;cursor:pointer;background:#100b06}
+    .gallery-slides{position:relative;width:100%;height:100%}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity .75s ease;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .slide.active{opacity:1}
+    .slide-blur{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) brightness(.45) saturate(1.2);transform:scale(1.08)}
+    .slide img{position:relative;z-index:1;width:auto;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;filter:contrast(1.06) saturate(1.18) brightness(.97)}
+    @keyframes zoomPan{from{transform:scale(1.0)}to{transform:scale(1.03)}}
+    .slide-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(10,6,3,.45);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.9);font-size:1rem;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s ease;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+    .slide-arrow:hover{background:var(--gold);border-color:var(--gold);color:#fff;transform:translateY(-50%) scale(1.05)}
+    .slide-prev{left:1.2rem}
+    .slide-next{right:1.2rem}
+    .slide-dots{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);display:flex;gap:.45rem;z-index:10}
+    .slide-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer;transition:all .3s ease;border:none;padding:0}
+    .slide-dot.active{background:var(--gold-l);width:22px;border-radius:3px}
+    .slide-caption{position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(to top,rgba(10,6,3,.55) 0%,rgba(10,6,3,.1) 60%,transparent 100%);pointer-events:none;z-index:5}
+
+    #lightbox{display:none;position:fixed;inset:0;background:rgba(28,18,8,.95);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out}
+    #lightbox.active{display:flex}
+    #lightbox img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:var(--radius)}
+    #lb-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:rgba(255,255,255,.7);font-size:1.6rem;cursor:pointer;transition:color var(--tr)}
+    #lb-close:hover{color:#fff}
+
+    #events{background:var(--bg2)}
+    .events-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:3rem}
+    .event-card{padding:2.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);transition:box-shadow var(--tr),transform var(--tr)}
+    .event-card:hover{box-shadow:0 8px 32px rgba(168,104,32,.1);transform:translateY(-3px)}
+    .event-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:.8rem}
+    .event-card p{font-size:.88rem;color:var(--muted);line-height:1.85}
+
+    #delivery{background:var(--bg3)}
+    .pickup-box{max-width:600px;margin:0 auto;text-align:center;padding:3rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg)}
+    .pickup-box .pickup-icon{font-size:2.5rem;margin-bottom:1rem}
+    .pickup-box h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;margin-bottom:.8rem}
+    .pickup-box p{font-size:.88rem;color:var(--muted);line-height:1.8;margin-bottom:2rem}
+
+
+    #contact{background:var(--bg)}
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-bottom:3rem}
+    .c-block h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;margin-bottom:1.2rem}
+    .c-block a,.c-block p{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.5rem;transition:color var(--tr)}
+    .c-block a:hover{color:var(--gold)}
+    .hours-table{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem}
+    .hours-table .d{font-size:.82rem;color:var(--text);font-weight:500}
+    .hours-table .t{font-size:.82rem;color:var(--muted)}
+    .footer-row{padding-top:2rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .footer-row p{font-size:.75rem;color:var(--muted)}
+    .footer-links{display:flex;gap:1.5rem}
+    .footer-links a{font-size:.75rem;color:var(--muted);transition:color var(--tr)}
+    .footer-links a:hover{color:var(--gold)}
+    .footer-btns{display:flex;gap:.6rem;flex-wrap:wrap}
+
+    #music-btn{position:fixed;bottom:1.8rem;left:1.8rem;z-index:800;width:42px;height:42px;border-radius:50%;background:var(--bg);border:1px solid var(--border);box-shadow:0 2px 12px rgba(168,104,32,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:all var(--tr);color:var(--gold)}
+    #music-btn:hover,#music-btn.playing{background:var(--gold);color:#fff;border-color:var(--gold)}
+
+    @media(max-width:1024px){.nav-links,.nav-actions{display:none}.burger{display:flex}.map-cta-wrap{flex-direction:column;gap:2rem}.map-cta-text{flex:none;width:100%}.map-wrap{min-width:0;width:100%;height:260px}}
+    @media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:2rem}.events-grid{grid-template-columns:1fr}.gallery-slide-wrap{height:55vh}.menu-list{grid-template-columns:1fr}}
+    @media(max-width:640px){#hero{align-items:flex-end}.hero-overlay{background:linear-gradient(to top,rgba(15,10,5,.92) 0%,rgba(15,10,5,.50) 50%,rgba(15,10,5,.2) 100%)}.hero-content{max-width:100%;text-align:center;padding-bottom:4rem}.hero-eyebrow{justify-content:center}.hero-btns{flex-direction:column;align-items:center}.hero-btns .btn{width:100%;max-width:320px;justify-content:center}.hero-scroll{right:1rem}.footer-row{flex-direction:column;align-items:flex-start}.gallery-slide-wrap{height:50vh;min-height:300px}}
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#hero" class="nav-logo"><img src="Logo.avif" alt="Taj Mahal"></a>
+  <ul class="nav-links">
+    <li><a href="#about">Über uns</a></li>
+    <li><a href="#menu">Speisekarte</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="tel:+498121986166" class="btn btn-primary">📞 Reservieren</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div id="drawer">
+  <a href="#about"   class="nav-item" data-close>Über uns</a>
+  <a href="#menu"    class="nav-item" data-close>Speisekarte</a>
+  <a href="#gallery" class="nav-item" data-close>Galerie</a>
+  <a href="#events"  class="nav-item" data-close>Events</a>
+  <a href="#contact" class="nav-item" data-close>Kontakt</a>
+  <div class="drawer-btns">
+    <a href="tel:+498121986166" class="btn btn-primary" data-close>📞 Tisch reservieren</a>
+    <a href="tel:+498121986166" class="btn btn-ghost"   data-close>🛍️ Order to Pickup</a>
+  </div>
+</div>
+
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Indisches Restaurant &middot; Poing</span>
+    </div>
+    <img src="Logo.avif" alt="Taj Mahal" class="hero-logo-img">
+    <p class="hero-sub">Authentische Mughal-Küche &nbsp;&middot;&nbsp; Frisch &amp; Herzlich</p>
+    <div class="hero-btns">
+      <a href="tel:+498121986166" class="btn btn-primary btn-lg">📞 Tisch reservieren</a>
+      <a href="tel:+498121986166" class="btn btn-ghost-inv btn-lg">🛍️ Order to Pickup</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Entdecken</span>
+  </div>
+</section>
+
+<div class="info-bar reveal">
+  <div class="info-item"><strong>Mo – So</strong><small>11:30–14:30 &amp; 17:30–23:00</small></div>
+  <div class="info-item"><strong>+49 8121 986166</strong><small>Tischreservierung · nur telefonisch</small></div>
+  <div class="info-item"><strong>Friedensstraße 9, Poing</strong><small>Kostenlose Parkplätze vorhanden</small></div>
+</div>
+
+<section id="about" class="section">
+  <div class="inner">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="section-label">Über uns</span>
+        <h2 class="title">Willkommen im<br>Taj Mahal</h2>
+        <div class="divider"></div>
+        <p>Seit Jahren verwöhnen wir unsere Gäste in Poing mit authentischer indischer Küche. Unsere Rezepte stammen direkt aus den Regionen Nordindiens und werden mit frischen Zutaten täglich zubereitet.</p>
+        <p>Von klassischem Butter Chicken bis hin zu aromatischen Tandoori-Spezialitäten – bei uns erwartet Sie ein kulinarisches Erlebnis, das Herz und Gaumen gleichermaßen begeistert.</p>
+        <a href="tel:+498121986166" class="btn btn-primary" style="margin-top:1rem">📞 Tisch reservieren</a>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.7rem;letter-spacing:.03em">Reservierungen nur telefonisch möglich</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Atmospheric Strip -->
+<div class="atmo-strip">
+  <div class="atmo-strip-bg"></div>
+  <div class="atmo-strip-overlay"></div>
+  <div class="atmo-strip-inner">
+    <span class="section-label">Eindrücke</span>
+    <p>„Wo Aromen Geschichten erzählen"</p>
+  </div>
+</div>
+
+<section id="gallery" class="section" style="padding:0">
+  <div class="section-header inner" style="padding-top:clamp(4rem,9vw,7rem)">
+    <span class="section-label reveal">Impressionen</span>
+    <h2 class="title reveal d1">Erleben Sie uns</h2>
+    <div class="divider center reveal d2"></div>
+  </div>
+  <div class="gallery-slide-wrap reveal" id="gallerySlider">
+    <div class="gallery-slides" id="gallerySlides">
+      <div class="slide active"><div class="slide-blur" style="background-image:url('food2.jpg')"></div><img src="food2.jpg" alt="Indischer Thali-Teller" loading="lazy"></div>
+      <div class="slide"><div class="slide-blur" style="background-image:url('interior1.jpg')"></div><img src="interior1.jpg" alt="Restaurant Taj Mahal" loading="lazy"></div>
+      <div class="slide"><div class="slide-blur" style="background-image:url('food1.jpg')"></div><img src="food1.jpg" alt="Butter Chicken" loading="lazy"></div>
+      <div class="slide"><div class="slide-blur" style="background-image:url('interior3.jpg')"></div><img src="interior3.jpg" alt="Tandoori-Spezialität" loading="lazy" style="filter:contrast(1.08) saturate(1.2) brightness(.78)"></div>
+      <div class="slide"><div class="slide-blur" style="background-image:url('interior1_mobile.jpg')"></div><img src="interior1_mobile.jpg" alt="Atmosphäre im Taj Mahal" loading="lazy"></div>
+      <div class="slide"><div class="slide-blur" style="background-image:url('exterior.jpg')"></div><img src="exterior.jpg" alt="Papadum &amp; Chutneys" loading="lazy"></div>
+      <div class="slide"><div class="slide-blur" style="background-image:url('interior2.jpg')"></div><img src="interior2.jpg" alt="Stimmung im Restaurant" loading="lazy"></div>
+      <div class="slide"><div class="slide-blur" style="background-image:url('interior4.jpg')"></div><img src="interior4.jpg" alt="Hausgemachtes Curry" loading="lazy"></div>
+      <div class="slide"><div class="slide-blur" style="background-image:url('team1.jpg')"></div><img src="team1.jpg" alt="Das Team des Taj Mahal" loading="lazy"></div>
+      <div class="slide"><div class="slide-blur" style="background-image:url('team2.jpg')"></div><img src="team2.jpg" alt="Herzlich Willkommen" loading="lazy"></div>
+    </div>
+    <div class="slide-caption"></div>
+    <button class="slide-arrow slide-prev" id="slidePrev" aria-label="Zurück">&#8592;</button>
+    <button class="slide-arrow slide-next" id="slideNext" aria-label="Weiter">&#8594;</button>
+    <div class="slide-dots" id="slideDots"></div>
+  </div>
+  <div style="padding-bottom:clamp(4rem,9vw,7rem)"></div>
+</section>
+
+<section id="menu" class="section">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-label reveal">Küche &amp; Getränke</span>
+      <h2 class="title reveal d1">Speisekarte</h2>
+      <div class="divider center reveal d2"></div>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="mtab active" data-cat="suppen">Suppen</button>
+      <button class="mtab" data-cat="vorspeisen">Vorspeisen</button>
+      <button class="mtab" data-cat="salate">Salate</button>
+      <button class="mtab" data-cat="tandoori">🔥 Tandoori</button>
+      <button class="mtab" data-cat="chicken">Hähnchen</button>
+      <button class="mtab" data-cat="rind">Rind</button>
+      <button class="mtab" data-cat="lamm">Lamm</button>
+      <button class="mtab" data-cat="ente">Ente</button>
+      <button class="mtab" data-cat="fisch">Fisch &amp; Garnelen</button>
+      <button class="mtab" data-cat="vegetarisch">🌿 Vegetarisch</button>
+      <button class="mtab" data-cat="biryani">Biryani</button>
+      <button class="mtab" data-cat="thalis">Thalis</button>
+      <button class="mtab" data-cat="beilagen">Beilagen &amp; Brot</button>
+      <button class="mtab" data-cat="dessert">Dessert</button>
+      <button class="mtab" data-cat="getraenke">Getränke</button>
+    </div>
+    <div id="vegNotice" style="max-width:1000px;margin:0 auto 1.2rem;padding:.75rem 1.2rem;background:rgba(168,104,32,.07);border:1px solid var(--border);border-radius:var(--radius);display:none">
+      <p style="font-size:.78rem;color:var(--muted);font-style:italic;text-align:center;line-height:1.6">
+        <strong style="font-style:normal;color:var(--gold);font-weight:500">Hinweis:</strong>
+        Die meisten vegetarischen Gerichte enthalten Sahne und sind daher nicht für Veganer geeignet.
+      </p>
+    </div>
+    <div class="menu-list reveal" id="menuList"></div>
+    <div class="menu-pdf-wrap reveal">
+      <a href="speisekarte.pdf" target="_blank" class="btn btn-ghost">📄 Vollständige Speisekarte als PDF</a>
+    </div>
+  </div>
+</section>
+
+<section class="section map-cta-section">
+  <div class="inner">
+    <div class="map-cta-wrap reveal">
+      <div class="map-cta-text">
+        <span class="section-label">Besuchen Sie uns</span>
+        <h2 class="title" style="font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:.8rem">Friedensstraße 9<br>85586 Poing</h2>
+        <p style="color:var(--muted);font-size:.88rem;line-height:1.9;margin-bottom:1.8rem">Mo – So: 11:30–14:30 &amp; 17:30–23:00</p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+          <a href="tel:+498121986166" class="btn btn-primary">📞 Reservieren</a>
+          <a href="https://maps.google.com/?q=Friedensstra%C3%9Fe+9,+85586+Poing" target="_blank" rel="noopener" class="btn btn-ghost">📍 Route planen</a>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe src="https://maps.google.com/maps?q=Friedensstra%C3%9Fe+9,+85586+Poing,+Germany&t=&z=16&output=embed" allowfullscreen="" loading="lazy" title="Standort Taj Mahal Poing"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div id="lightbox" onclick="closeLb()">
+  <button id="lb-close" onclick="closeLb()">&#x2715;</button>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<section id="events" class="section">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-label reveal">Gruppen &amp; Events</span>
+      <h2 class="title reveal d1">Feiern Sie mit uns</h2>
+      <div class="divider center reveal d2"></div>
+    </div>
+    <div class="events-grid">
+      <div class="event-card reveal d1">
+        <h3>Gruppenreservierungen</h3>
+        <p>Ob Familienfeier, Firmenessen oder Geburtstag – wir reservieren Ihren Bereich und gestalten ein individuelles Menü nach Ihren Wünschen.</p>
+      </div>
+      <div class="event-card reveal d2">
+        <h3>Catering &amp; Events</h3>
+        <p>Authentisches indisches Catering für Ihre Veranstaltung. Wir bringen die Aromen des Taj Mahal zu Ihnen – professionell und leidenschaftlich.</p>
+      </div>
+    </div>
+    <div style="text-align:center" class="reveal">
+      <a href="tel:+498121986166" class="btn btn-primary btn-lg">📞 Jetzt anfragen</a>
+      <p style="font-size:.72rem;color:var(--muted);margin-top:.8rem;letter-spacing:.03em">Reservierungen nur telefonisch möglich</p>
+    </div>
+  </div>
+</section>
+
+<section id="delivery" class="section">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-label reveal">Mitnehmen</span>
+      <h2 class="title reveal d1">Order to Pickup</h2>
+      <div class="divider center reveal d2"></div>
+    </div>
+    <div class="pickup-box reveal">
+      <div class="pickup-icon">🛍️</div>
+      <h3>Bestellen &amp; Abholen</h3>
+      <p>Rufen Sie uns an, bestellen Sie Ihre Lieblingsgerichte und holen Sie alles frisch zubereitet bei uns ab. Kein Warten, kein Umweg.</p>
+      <a href="tel:+498121986166" class="btn btn-primary btn-lg">📞 08121 986166</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="contact" class="section">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-label reveal">Kontakt</span>
+      <h2 class="title reveal d1">So erreichen Sie uns</h2>
+      <div class="divider center reveal d2"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="c-block reveal">
+        <h3>Öffnungszeiten</h3>
+        <div class="hours-table">
+          <span class="d">Mo – So</span><span class="t">11:30–14:30 &amp; 17:30–23:00</span>
+        </div>
+      </div>
+      <div class="c-block reveal d1">
+        <h3>Kontakt</h3>
+        <a href="tel:+498121986166">📞 08121 986166</a>
+        <a href="mailto:info@taj-mahal-poing.de" style="margin-top:.4rem">✉️ info@taj-mahal-poing.de</a>
+      </div>
+      <div class="c-block reveal d2">
+        <h3>Adresse</h3>
+        <p>Friedensstraße 9</p><p>85586 Poing</p>
+        <p style="margin-top:.8rem;font-size:.75rem;color:var(--muted)">INDIAN SPICE ROUTE GmbH</p>
+      </div>
+    </div>
+    <div class="footer-row reveal">
+      <p>© 2026 Taj Mahal &middot; INDIAN SPICE ROUTE GmbH</p>
+      <div class="footer-links">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+      <div class="footer-btns">
+        <a href="tel:+498121986166" class="btn btn-primary">📞 Reservierung</a>
+        <a href="tel:+498121986166" class="btn btn-ghost">🛍️ Order Pickup</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+<button id="music-btn" title="Musik an/aus">🎵</button>
+
+<script>
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('solid',window.scrollY>60),{passive:true});
+
+  const heroBg=document.getElementById('heroBg');
+  window.addEventListener('scroll',()=>{if(window.scrollY<window.innerHeight)heroBg.style.transform=`translateY(${window.scrollY*.28}px)`},{passive:true});
+
+  const burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
+  function toggleDrawer(f){const o=f!==undefined?f:!drawer.classList.contains('open');drawer.classList.toggle('open',o);burger.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''}
+  burger.addEventListener('click',()=>toggleDrawer());
+  document.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',()=>toggleDrawer(false)));
+  document.addEventListener('click',e=>{if(drawer.classList.contains('open')&&!drawer.contains(e.target)&&!burger.contains(e.target))toggleDrawer(false)});
+
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(!t)return;e.preventDefault();
+      window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-68,behavior:'smooth'});
+    });
+  });
+
+  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  function openLb(src){document.getElementById('lb-img').src=src;document.getElementById('lightbox').classList.add('active');document.body.style.overflow='hidden'}
+  function closeLb(){document.getElementById('lightbox').classList.remove('active');document.body.style.overflow=''}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+  const menuData={
+    suppen:[
+      {num:'1',name:'Dal Shorba',desc:'Indische Linsensuppe',price:'6,90 €',badges:[]},
+      {num:'2',name:'Sabzi Shorbao',desc:'Indische Gemüsesuppe',price:'6,90 €',badges:[]},
+      {num:'3',name:'Lachsan Shorba',desc:'Indische Knoblauchsuppe',price:'6,90 €',badges:[]},
+      {num:'4',name:'Chicken Shorba',desc:'Indische Hühnersuppe',price:'7,90 €',badges:[]},
+      {num:'5',name:'Mulagtany',desc:'Scharfe exotische Suppe mit Linsen, Hähnchenfleisch, Curryblättern und Reis',price:'7,90 €',badges:['scharf']},
+    ],
+    vorspeisen:[
+      {num:'6',name:'Samosa Chaat',desc:'Teigtaschen gefüllt mit Kichererbsen, Curry, Joghurt, Chutneys',price:'7,50 €',badges:[]},
+      {num:'7',name:'Krabben-Cocktail Bombay',desc:'Mit kleinem Nan',price:'9,90 €',badges:[]},
+      {num:'8',name:'Vegetable Pakora',desc:'Frisches gemischtes Gemüse, frittiert',price:'5,90 €',badges:[]},
+      {num:'9',name:'Onion Bhaji',desc:'Feine frittierte Küchlein aus gehackten Zwiebeln',price:'6,50 €',badges:[]},
+      {num:'10',name:'Paneer Pakora',desc:'Frischer hausgemachter Käse, frittiert',price:'6,90 €',badges:[]},
+      {num:'11',name:'Chicken Pakora',desc:'Zartes Hähnchenfleisch, frittiert',price:'6,50 €',badges:[]},
+      {num:'12',name:'Vegetable Samosa',desc:'2 Pastetchen, mit frischem Gemüse gefüllt',price:'6,90 €',badges:[]},
+      {num:'13',name:'Gemischte Pakoraplatte',desc:'Für 2 Personen – Käse, Hähnchen, Vegetable Pakora und Vegetable Samosa',price:'13,90 €',badges:[]},
+      {num:'14',name:'Gemischte Vegetarische Platte',desc:'Gegrillter hausgemachter Käse, Paprika, Hara Kebab',price:'13,90 €',badges:[]},
+      {num:'15',name:'Tandoori-Vorspeisenteller für 2 Personen',desc:'Verschiedene Fleisch-Köstlichkeiten aus dem Holzkohle-Lehmofen, mariniert in Joghurt, Safran und feinen Gewürzen',price:'16,50 €',badges:[]},
+    ],
+    salate:[
+      {num:'16',name:'Salat Saison',desc:'Gemischter Salat mit Frenchdressing, auf Wunsch auch mit Essig und Öl',price:'6,50 €',badges:[]},
+      {num:'17',name:'Tomatensalat',desc:'Mit Zwiebeln, Essig und Öl',price:'6,50 €',badges:[]},
+      {num:'18',name:'TAJ MAHAL Salat',desc:'Gemischter Salat mit Shrimps, Ananas, Käse und Mais',price:'9,50 €',badges:[]},
+      {num:'19',name:'Indischer Salat',desc:'Mit gegrillten Hühnerbrustfiletstreifen, frischen Champignons, Mais, Zwiebeln und Joghurtdressing',price:'9,50 €',badges:[]},
+    ],
+    tandoori:[
+      {num:'21',name:'½ Tandoori-Chicken',desc:'Hähnchen mariniert nach einem berühmten nordindischen Rezept. Serviert mit Nan und würziger Soße.',price:'15,50 €',badges:[]},
+      {num:'22',name:'Mutton Seekh Kabab',desc:'Frisch gehacktes Lammfleisch gegrillt, mit Knoblauch, Tomaten, Ingwer und Koriander',price:'17,50 €',badges:[]},
+      {num:'23',name:'Chicken Tikka',desc:'Zarte marinierte Hähnchenfleischstücke, gegrillt',price:'16,90 €',badges:['beliebt']},
+      {num:'24',name:'Botti Kabab',desc:'Zartes mariniertes Lammfilet vom Spieß',price:'19,90 €',badges:[]},
+      {num:'25',name:'Haryali Malai Kebab',desc:'Zartes mariniertes Hähnchenfleisch in Spinat-, Minze- und Koriandersoße mit Beilage',price:'16,90 €',badges:[]},
+      {num:'26',name:'Vegetable Tandoori',desc:'Hausgemachter Käse, Blumenkohl, Tomaten, Zwiebeln, Zucchini, Ananas, Auberginen und Paprika am Spieß gegrillt',price:'15,50 €',badges:[]},
+      {num:'27',name:'Fisch Tikka',desc:'Frisches Seelachsfilet in Joghurt und Gewürzen eingelegt, knusprig gegrillt',price:'18,50 €',badges:[]},
+      {num:'28',name:'Jheenga Tandoori',desc:'Riesengarnelen in Joghurt und Gewürzen eingelegt, knusprig gegrillt',price:'24,50 €',badges:[]},
+      {num:'29',name:'Mix-Grill-Platte',desc:'Etwas von allen Tandoori-Köstlichkeiten kombiniert',price:'22,50 €',badges:['beliebt']},
+      {num:'30',name:'TAJ MAHAL-Teller',desc:'Gebratenes Hühner- und Lammfleisch mit frischem Gemüse, mit Reis – mild',price:'19,90 €',badges:[]},
+      {num:'31',name:'Duck Tandoori',desc:'Zartes mariniertes Entenbrustfilet im Holzkohle-Lehmofen gegrillt, mit frischem Gemüse, würzigen Soßen und Reis',price:'20,90 €',badges:[]},
+    ],
+    chicken:[
+      {num:'32',name:'Chicken Badam Pasanda / Korma',desc:'Zartes Hähnchenfleisch in Nuß-Soße mit Kokosnussflocken und gemahlenen Mandeln',price:'15,50 €',badges:[]},
+      {num:'33',name:'Karahi Murgh',desc:'Gebratenes Hähnchenfleisch in Currysoße, in der Pfanne serviert',price:'16,50 €',badges:[]},
+      {num:'34',name:'Chicken Jalfrezi',desc:'Hähnchenfleisch ohne Knochen, mit Paprika, Zwiebeln, Tomaten und grünem Chili',price:'16,50 €',badges:['scharf']},
+      {num:'35',name:'Chicken Vindaloo',desc:'Hähnchenfleisch mit Spezialgewürzen aus Goa, sehr scharf',price:'16,50 €',badges:['scharf']},
+      {num:'36',name:'Butter Chicken',desc:'Zartes Hähnchenfleisch aus dem Lehmofen in Butter-Tomaten-Soße',price:'16,50 €',badges:['beliebt']},
+      {num:'37',name:'Tandoori Chicken Tikka Masala',desc:'Zartes Hähnchenfleischfilet aus dem Lehmofen in Masalasauce',price:'16,50 €',badges:[]},
+      {num:'38',name:'Chicken Saag',desc:'Zartes Hähnchenfleisch mit indischem Spinat, auf berühmte nordindische Art',price:'16,50 €',badges:[]},
+      {num:'39',name:'Mango Chicken',desc:'Zartes Hähnchenfleisch in frischer Mango-Safran-Cashewnuss-Soße',price:'16,50 €',badges:[]},
+      {num:'40',name:'Chicken Kashmiri',desc:'Zartes mariniertes Hähnchenfleisch aus dem Holzkohle-Lehmofen mit frischem Joghurt, Paprika, Zwiebeln und Ingwer nach Kashmiri-Masala-Art',price:'18,50 €',badges:[]},
+    ],
+    rind:[
+      {num:'42',name:'Beef Curry',desc:'Zartes Rindfleisch in Currysoße',price:'16,50 €',badges:[]},
+      {num:'43',name:'Beef Masala',desc:'Zartes Rindfleisch in Masala-Soße',price:'17,50 €',badges:[]},
+      {num:'44',name:'Beef Sabzi',desc:'Rindfleischstücke in frischem Gemüse und kräftiger Soße',price:'17,50 €',badges:[]},
+      {num:'45',name:'Beef Bhunna',desc:'Zartes Rindfleisch mit Tomaten und Röstzwiebeln in kräftiger Sauce',price:'17,50 €',badges:[]},
+      {num:'46',name:'Beef Vindaloo',desc:'Zartes Rindfleisch mit Spezialgewürzen aus Goa, sehr scharf',price:'17,50 €',badges:['scharf']},
+      {num:'47',name:'Mango Beef',desc:'Zartes Rindfleisch in Mango-Safran-Cashewnuss-Soße',price:'17,50 €',badges:[]},
+    ],
+    lamm:[
+      {num:'49',name:'Rogan Josh',desc:'Zartes Lammfleisch in Rogan-Curry-Soße',price:'16,50 €',badges:[]},
+      {num:'50',name:'Mughlai Meat',desc:'Zartes Lammfleisch in Mandel-Safran-Sahnesoße',price:'17,50 €',badges:[]},
+      {num:'51',name:'Saag Ghosht',desc:'Gebratenes Lammfleisch mit indischem Spinat nach berühmter nordindischer Art',price:'17,50 €',badges:[]},
+      {num:'52',name:'Mutton Khumb Wala',desc:'Zartes Lammfleisch mit frischen Champignons, Knoblauch und Ingwer in Mandel-Safran-Soße',price:'17,50 €',badges:[]},
+      {num:'53',name:'Mutton Vindaloo',desc:'Zartes Lammfleisch mit Spezialgewürzen aus Goa, sehr scharf',price:'17,50 €',badges:['scharf']},
+      {num:'54',name:'Karahi Ghosht',desc:'Gebratenes Lammfleisch in Curry-Soße, in der Pfanne serviert',price:'17,50 €',badges:[]},
+      {num:'55',name:'Dahi Ghosht',desc:'Zartes Lammfleisch in Curry-Joghurt-Mandel-Soße',price:'17,50 €',badges:[]},
+      {num:'56',name:'Lamm-Boti Masala',desc:'Tandoori Lammfilet in Masala-Soße',price:'21,50 €',badges:[]},
+      {num:'57',name:'Mango-Lamm',desc:'Zartes Lammfleisch in frischer Mango-Safran-Cashewnuss-Soße',price:'17,50 €',badges:[]},
+    ],
+    ente:[
+      {num:'60',name:'Ente Khumb Wala',desc:'Zartes Entenbrustfilet mit frischen Champignons, Knoblauch und Ingwer in Mandel-Safran-Soße',price:'20,50 €',badges:[]},
+      {num:'61',name:'Ente Jalfrezi',desc:'Zartes Entenbrustfilet mit Paprika, Zwiebeln, Tomaten und grünem Chili – scharf',price:'20,50 €',badges:['scharf']},
+      {num:'62',name:'Ente TAJ MAHAL',desc:'Zartes Entenbrustfilet mit frischen Pfifferlingen in Masala-Soße',price:'20,50 €',badges:['spezialität']},
+      {num:'63',name:'Ente Mango (Khatta Mittha)',desc:'Zartes Entenbrustfilet mit frischer Mango und Ananas in Mango-Safran-Cashewnuss-Sauce',price:'20,50 €',badges:[]},
+    ],
+    fisch:[
+      {num:'64',name:'Fisch Chili',desc:'Seelachsfilet in Chilisauce, sehr scharf',price:'16,90 €',badges:['scharf']},
+      {num:'65',name:'Fisch Mango (Khatta Mittha)',desc:'Seelachsfilet mit frischer Mango und Ananas in Mango-Safran-Cashewnuss-Sauce',price:'16,90 €',badges:[]},
+      {num:'66',name:'Fisch Masala',desc:'Seelachsfilet nach ostindischer Art zubereitet',price:'16,90 €',badges:[]},
+      {num:'67',name:'Jheenga-Curry',desc:'Riesengarnelen ohne Schale in Currysoße mit feinen Gewürzen',price:'21,50 €',badges:[]},
+      {num:'68',name:'Jheenga-Masala',desc:'Riesengarnelen ohne Schale in kräftiger Masala-Soße',price:'21,50 €',badges:[]},
+      {num:'69',name:'Jheenga Khumb Wala',desc:'Riesengarnelen ohne Schale mit frischen Champignons, Knoblauch und Ingwer in Mandel-Safran-Sauce',price:'21,50 €',badges:[]},
+      {num:'70',name:'Jheenga-Goa',desc:'Riesengarnelen ohne Schale in Kokosnuss-Sauce mit ausgewählten Gewürzen nach Goa-Art, sehr scharf',price:'21,50 €',badges:['scharf']},
+      {num:'71',name:'Jheenga-Mango',desc:'Riesengarnelen ohne Schale in frischer Mango-Safran-Cashewnuss-Soße',price:'21,50 €',badges:[]},
+    ],
+    vegetarisch:[
+      {num:'72',name:'Bombay Alu',desc:'Kartoffeln in kräftiger Zitronengras-Soße, sehr scharf',price:'12,50 €',badges:['scharf']},
+      {num:'73',name:'Shahi Paneer',desc:'Hausgemachter Käse in Butter-Tomaten-Sahne-Soße, fein gewürzt',price:'14,50 €',badges:[]},
+      {num:'74',name:'Saag Paneer',desc:'Kräftiger indischer Spinat mit hausgemachtem Käse',price:'14,50 €',badges:[]},
+      {num:'75',name:'Sabzi Kofta',desc:'Gemüseklößchen in würziger Curry-Soße',price:'14,50 €',badges:[]},
+      {num:'76',name:'Chana Masala',desc:'Kichererbsen in Curry mit frischen Tomaten und Ingwer',price:'14,50 €',badges:[]},
+      {num:'77',name:'Dal Makhni',desc:'Indisches Nationalgericht mit schwarzen Linsen und Butter',price:'14,50 €',badges:[]},
+      {num:'78',name:'Dal Tadka',desc:'Indisches Nationalgericht mit gelben Linsen und Butter',price:'14,50 €',badges:[]},
+      {num:'79',name:'Karahi Paneer',desc:'Frischer gebratener hausgemachter Käse in Curry-Soße, in der Pfanne serviert',price:'14,50 €',badges:[]},
+      {num:'80',name:'Bhindi Masala',desc:'Frisches indisches Okra-Gemüse in kräftiger Sauce',price:'14,50 €',badges:[]},
+      {num:'81',name:'Mixed Vegetables Mango',desc:'Gemischtes frisches Gemüse mit Mango, Safran und Cashewnuss-Soße',price:'14,50 €',badges:[]},
+      {num:'82',name:'Baingan Ka Bharta',desc:'Frische Auberginen püriert mit Zwiebeln und Tomaten, kräftig gewürzt',price:'14,50 €',badges:[]},
+      {num:'83',name:'Mixed Vegetables Jalfrezi',desc:'9 frische Gemüsesorten nach nordindischer Art, in der Pfanne serviert – scharf',price:'15,90 €',badges:['scharf']},
+    ],
+    biryani:[
+      {num:'84',name:'Lamm Tikka Biryani',desc:'Lammfilet aus dem Holzkohle-Lehmofen mit Mandeln und Rosinen',price:'21,50 €',badges:[]},
+      {num:'85',name:'Chicken Tikka Biryani',desc:'Hühnerfilet aus dem Holzkohle-Lehmofen mit Mandeln und Rosinen',price:'16,90 €',badges:['beliebt']},
+      {num:'86',name:'Beef Biryani',desc:'Rindfleisch mit Mandeln und Rosinen',price:'19,50 €',badges:[]},
+      {num:'87',name:'Vegetable Biryani',desc:'Mit frischem gemischten Gemüse',price:'14,50 €',badges:[]},
+      {num:'88',name:'Shajahani Biryani',desc:'Mit Hähnchenbrust- und Lammstreifen, Shrimps und Nüssen',price:'21,50 €',badges:[]},
+      {num:'89',name:'Jheenga Biryani',desc:'Riesengarnelen mit Mandeln und Rosinen',price:'21,50 €',badges:[]},
+    ],
+    thalis:[
+      {num:'90',name:'Vegetable Thali',desc:'3 verschiedene Gemüsegerichte, Raita, Salat und Basmati-Reis',price:'16,50 €',badges:[]},
+      {num:'91',name:'TAJ MAHAL Thali',desc:'2 verschiedene Fleischgerichte, 1 Gemüsegericht, Raita, Salat, Nan und Basmati-Reis',price:'18,90 €',badges:['beliebt']},
+      {num:'92',name:'Fisch Thali',desc:'3 verschiedene Fischgerichte, Raita, Salat und Basmati-Reis',price:'21,50 €',badges:[]},
+      {num:'93',name:'Vegetable Thali für 2 Personen',desc:'6 verschiedene Gemüsegerichte',price:'33,90 €',badges:[]},
+      {num:'94',name:'TAJ MAHAL Thali für 2 Personen',desc:'4 verschiedene Fleischgerichte und 2 verschiedene Gemüsegerichte',price:'36,90 €',badges:[]},
+      {num:'95',name:'Spezial-Menü für 2 Personen',desc:'3-Gänge-Menü, lassen Sie sich überraschen – mit indischem Mangoschnaps',price:'58,00 €',badges:['spezialität']},
+    ],
+    beilagen:[
+      {num:'121',name:'Plain Dahi',desc:'Einfacher Joghurt',price:'4,90 €',badges:[]},
+      {num:'122',name:'Kheere Ka Raita',desc:'Gurken-Joghurt',price:'6,20 €',badges:[]},
+      {num:'123',name:'Pulao Rice',desc:'Basmati Reis nach Moghul Art zubereitet',price:'6,50 €',badges:[]},
+      {num:'124',name:'Basmati-Safran-Reis',desc:'Portion Basmati-Safran-Reis',price:'5,50 €',badges:[]},
+      {num:'102',name:'Nan',desc:'Ovales Brot aus Hefeteig',price:'3,90 €',badges:[]},
+      {num:'103',name:'Butter Nan',desc:'Ovales Brot aus Hefeteig mit Butter',price:'4,90 €',badges:[]},
+      {num:'104',name:'Roti',desc:'Flaches Vollkornfladenbrot',price:'3,90 €',badges:[]},
+      {num:'105',name:'Prantha',desc:'Mehrschichtiges Vollkornbrot mit Butter',price:'4,90 €',badges:[]},
+      {num:'106',name:'Vegetable Prantha',desc:'Gefüllt mit frischem Gemüse',price:'5,50 €',badges:[]},
+      {num:'107',name:'Paneer Kulcha',desc:'Hefeteigbrot, gefüllt mit hausgemachtem Käse',price:'5,50 €',badges:[]},
+      {num:'108',name:'Lachsan / Onion Kulcha',desc:'Hefeteigbrot, gefüllt mit Knoblauch oder Zwiebeln',price:'4,90 €',badges:[]},
+      {num:'109',name:'Keema Nan',desc:'Hefeteigbrot gefüllt mit Lammhackfleisch',price:'6,00 €',badges:[]},
+      {num:'110',name:'Peshwari Nan',desc:'Hefeteig gefüllt mit Kokosnuss, Hähnchenfleisch und Trockenfrüchten',price:'6,50 €',badges:[]},
+      {num:'111',name:'Pappad',desc:'2 Stück Linsenwaffeln mit 3 verschiedenen schmackhaften Saucen',price:'4,00 €',badges:[]},
+    ],
+    dessert:[
+      {num:'141',name:'Mango Creme mit Vanille-Eis',desc:'Mango-Creme mit Vanilleeis',price:'7,90 €',badges:[]},
+      {num:'142',name:'Gajar Halwa',desc:'Geriebene Karotten mit Mandeln, Pistazien und Honig garniert',price:'7,90 €',badges:[]},
+      {num:'143',name:'Gulab Jamun',desc:'Bällchen aus Milch und Quark, in Honig gebacken',price:'7,90 €',badges:[]},
+      {num:'144',name:'Gulab Jamun mit Vanilleeis / Kulfi',desc:'Bällchen aus Milch und Quark, in Honig gebacken – mit Vanilleeis oder Kulfi',price:'9,90 €',badges:[]},
+      {num:'145',name:'Kulfi',desc:'Süßes Speiseeis aus Milch mit Mandeln, Pistazien und Kokosnuss-Raspeln',price:'7,90 €',badges:[]},
+      {num:'146',name:'Firni',desc:'Honigmilch mit Reismehl, Mandeln, Pistazien und Nüssen',price:'7,90 €',badges:[]},
+      {num:'147',name:'Vanilleeis in Rosinen und Grappa',desc:'Vanilleeis mit Rosinen in Grappa, große Portion',price:'8,90 €',badges:[]},
+      {num:'148',name:'TAJ MAHAL Dessertteller für 1 Person',desc:'4 verschiedene Desserts – lassen Sie sich überraschen',price:'9,90 €',badges:['beliebt']},
+      {num:'149',name:'TAJ MAHAL Dessertteller für 2 Personen',desc:'6 verschiedene Desserts – lassen Sie sich überraschen',price:'13,90 €',badges:[]},
+    ],
+    getraenke:[
+      {num:'341',name:'Tafelwasser Sprudel',desc:'0,4 l',price:'3,90 €',badges:[]},
+      {num:'347',name:'Coca Cola (Glasflasche)',desc:'0,33 l',price:'4,50 €',badges:[]},
+      {num:'350',name:'Sprite (Glasflasche)',desc:'0,33 l',price:'4,50 €',badges:[]},
+      {num:'354',name:'Bitter Lemon / Tonic Water / Ginger Ale',desc:'0,2 l',price:'3,30 €',badges:[]},
+      {num:'381',name:'Saures Lassi',desc:'Indisches Joghurtgetränk · 0,25 l / 0,4 l',price:'3,50 / 4,50 €',badges:[]},
+      {num:'382',name:'Süßes Lassi',desc:'Indisches Joghurtgetränk · 0,25 l / 0,4 l',price:'3,50 / 4,50 €',badges:[]},
+      {num:'383',name:'Mint Lassi',desc:'Salziges Lassi mit frischer Minze · 0,25 l / 0,4 l',price:'3,90 / 5,50 €',badges:[]},
+      {num:'384',name:'Mango Lassi',desc:'Indisches Joghurtgetränk mit Mango · 0,25 l / 0,4 l',price:'3,90 / 5,90 €',badges:['beliebt']},
+      {num:'385',name:'Lychee / Maracuja / Granatapfel Lassi',desc:'Indisches Joghurtgetränk · 0,25 l / 0,4 l',price:'3,90 / 5,90 €',badges:[]},
+      {num:'358',name:'Apfelsaft / Orangensaft',desc:'0,2 l / 0,4 l',price:'2,90 / 5,80 €',badges:[]},
+      {num:'361',name:'Mangonektar / Lycheenektar (aus Indien)',desc:'0,2 l / 0,4 l',price:'3,50 / 5,90 €',badges:[]},
+      {num:'431',name:'Tasse Chai – Indischer Haustee',desc:'Indischer Gewürztee',price:'3,90 €',badges:[]},
+      {num:'432',name:'Kännchen Chai / Darjeeling / Ceylon',desc:'Verschiedene indische und internationale Teesorten',price:'6,90 €',badges:[]},
+      {num:'451',name:'Espresso / Doppelter Espresso',desc:'',price:'3,20 / 4,20 €',badges:[]},
+      {num:'452',name:'Kaffee / Cappuccino / Latte Macchiato',desc:'',price:'4,90 €',badges:[]},
+      {num:'401',name:'Paulaner Münchner Hell',desc:'0,5 l',price:'4,90 €',badges:[]},
+      {num:'402',name:'Paulaner Pils vom Fass',desc:'0,3 l',price:'3,90 €',badges:[]},
+      {num:'413',name:'King Fisher (aus Indien)',desc:'0,33 l',price:'3,90 €',badges:[]},
+      {num:'301',name:'House Aperitif / Glas Prosecco',desc:'0,1 l',price:'4,50–4,90 €',badges:[]},
+      {num:'462',name:'Mangolikör hausgemacht',desc:'2 cl – Unser indischer Hauslikör',price:'3,20 €',badges:['spezialität']},
+    ],
+  };
+
+  const badgeColors={scharf:'#c0392b',spezialität:'#A86820',beliebt:'#7a6020'};
+  function renderMenu(cat){
+    document.getElementById('menuList').innerHTML=(menuData[cat]||[]).map(item=>{
+      const badges=item.badges.map(b=>`<span class="mi-badge" style="background:${badgeColors[b]||'#888'}">${b}</span>`).join('');
+      return `<div class="mi"><div class="mi-left"><span class="mi-num">${item.num}</span><div><div class="mi-name">${item.name}${badges}</div><div class="mi-desc">${item.desc}</div></div></div><div class="mi-price">${item.price}</div></div>`;
+    }).join('');
+    document.getElementById('vegNotice').style.display=(cat==='vegetarisch')?'block':'none';
+  }
+  renderMenu('suppen');
+  document.querySelectorAll('.mtab').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');renderMenu(btn.dataset.cat);
+  }));
+
+  const audio=document.getElementById('bgMusic'),musicBtn=document.getElementById('music-btn');
+  let playing=false;
+  function tryPlay(){
+    audio.volume=.35;
+    audio.play().then(()=>{playing=true;musicBtn.classList.add('playing')}).catch(()=>{});
+  }
+  window.addEventListener('load',()=>setTimeout(tryPlay,800));
+  musicBtn.addEventListener('click',()=>{
+    if(playing){audio.pause();playing=false;musicBtn.classList.remove('playing')}
+    else tryPlay();
+  });
+
+  // ── Slideshow ────────────────────────────────────────────────────────────
+  (function(){
+    const slides=document.querySelectorAll('.slide');
+    const dotsWrap=document.getElementById('slideDots');
+    const slider=document.getElementById('gallerySlider');
+    if(!slides.length)return;
+    let cur=0,timer,isPaused=false;
+    const n=slides.length;
+
+    // Build dots
+    slides.forEach((_,i)=>{
+      const d=document.createElement('button');
+      d.className='slide-dot'+(i===0?' active':'');
+      d.setAttribute('aria-label','Bild '+(i+1));
+      d.addEventListener('click',()=>goTo(i));
+      dotsWrap.appendChild(d);
+    });
+
+    function goTo(idx){
+      slides[cur].classList.remove('active');
+      dotsWrap.children[cur].classList.remove('active');
+      cur=(idx+n)%n;
+      slides[cur].classList.add('active');
+      dotsWrap.children[cur].classList.add('active');
+    }
+    function next(){goTo(cur+1)}
+    function prev(){goTo(cur-1)}
+    function startTimer(){timer=setInterval(next,4500)}
+    function stopTimer(){clearInterval(timer)}
+
+    document.getElementById('slideNext').addEventListener('click',()=>{next();stopTimer();startTimer()});
+    document.getElementById('slidePrev').addEventListener('click',()=>{prev();stopTimer();startTimer()});
+    slider.addEventListener('click',e=>{
+      if(!e.target.classList.contains('slide-dot')&&!e.target.closest('.slide-arrow'))
+        openLb(slides[cur].querySelector('img').src.split('/').pop());
+    });
+
+    // Touch/swipe
+    let tx=0;
+    slider.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+    slider.addEventListener('touchend',e=>{
+      const dx=e.changedTouches[0].clientX-tx;
+      if(Math.abs(dx)>40){dx<0?next():prev();stopTimer();startTimer()}
+    },{passive:true});
+
+    // Pause on hover
+    slider.addEventListener('mouseenter',()=>{isPaused=true;stopTimer()});
+    slider.addEventListener('mouseleave',()=>{isPaused=false;startTimer()});
+
+    startTimer();
+  })();
+</script>
+</body>
+</html>

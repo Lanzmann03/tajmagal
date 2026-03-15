@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/avif" href="Logo.avif">
+  <link rel="apple-touch-icon" href="Logo.avif">
+  <title>Datenschutz – Taj Mahal Poing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#FDFAF6;--bg3:#EDE4D4;--text:#1C1208;--muted:#7A6C58;--gold:#A86820;--border:rgba(168,104,32,.18);--nav-h:68px}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+    a{color:var(--gold);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    #nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);background:rgba(253,250,246,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .nav-logo{flex-shrink:0;display:flex;align-items:center}
+    .nav-logo img{height:38px;width:auto;display:block}
+    .nav-back{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);transition:color .3s ease}
+    .nav-back:hover{color:var(--gold);text-decoration:none}
+
+    .page-wrap{max-width:780px;margin:0 auto;padding:calc(var(--nav-h) + 3.5rem) clamp(1.5rem,5vw,3rem) 5rem}
+
+    .page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3rem);font-weight:400;letter-spacing:.04em;margin-bottom:.6rem}
+    .page-subtitle{font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+
+    h2{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:400;margin:2.5rem 0 .8rem}
+    h3{font-size:.88rem;font-weight:600;letter-spacing:.04em;color:var(--text);margin:1.6rem 0 .5rem}
+    p{font-size:.9rem;color:var(--muted);margin-bottom:1rem;line-height:1.85}
+    ul{margin:0 0 1rem 1.2rem}
+    ul li{font-size:.9rem;color:var(--muted);line-height:1.85;margin-bottom:.3rem}
+
+    .highlight-box{background:var(--bg3);border:1px solid var(--border);border-radius:2px;padding:1.2rem 1.5rem;margin:1.5rem 0}
+    .highlight-box p{margin-bottom:0;font-size:.85rem}
+
+    footer{border-top:1px solid var(--border);padding-top:1.5rem;margin-top:3rem;font-size:.78rem;color:var(--muted)}
+    footer a{color:var(--muted)}
+    footer a:hover{color:var(--gold)}
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><img src="Logo.avif" alt="Taj Mahal"></a>
+  <a href="index.html" class="nav-back">← Zurück zur Website</a>
+</nav>
+
+<div class="page-wrap">
+
+  <h1 class="page-title">Datenschutzerklärung</h1>
+  <p class="page-subtitle">Stand: März 2026</p>
+
+  <div class="highlight-box">
+    <p><strong style="color:var(--text)">Kurzfassung:</strong> Diese Website setzt keine Tracking-Cookies ein, verfolgt Sie nicht und verkauft keine Daten. Wir betreiben eine einfache Restaurantwebsite ohne Anmeldefunktion oder Kontaktformular.</p>
+  </div>
+
+  <h2>1. Verantwortlicher</h2>
+  <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:</p>
+  <p>
+    <strong>INDIAN SPICE ROUTE GmbH</strong><br>
+    Friedensstraße 9<br>
+    85586 Poing<br>
+    Telefon: <a href="tel:+498121986166">08121 986166</a><br>
+    E-Mail: <a href="mailto:info@taj-mahal-poing.de">info@taj-mahal-poing.de</a>
+  </p>
+
+  <h2>2. Welche Daten werden erhoben?</h2>
+  <p>Beim Besuch dieser Website werden automatisch technische Zugriffsdaten durch den Webserver gespeichert (sog. Server-Logfiles). Dazu gehören:</p>
+  <ul>
+    <li>IP-Adresse (anonymisiert)</li>
+    <li>Datum und Uhrzeit des Zugriffs</li>
+    <li>Aufgerufene Seite / URL</li>
+    <li>Verwendeter Browser und Betriebssystem</li>
+    <li>Übertragene Datenmenge</li>
+  </ul>
+  <p>Diese Daten werden ausschließlich zur technischen Bereitstellung der Website genutzt und nicht mit anderen Daten zusammengeführt. Die Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren Betrieb).</p>
+
+  <h2>3. Hosting (Netlify)</h2>
+  <p>Diese Website wird gehostet von:</p>
+  <p>
+    <strong>Netlify, Inc.</strong><br>
+    44 Montgomery Street, Suite 300<br>
+    San Francisco, CA 94104, USA
+  </p>
+  <p>Netlify erhebt beim Aufruf der Website technische Zugriffsdaten (Server-Logfiles). Netlify hat sich dem EU-US Data Privacy Framework angeschlossen. Weitere Informationen finden Sie in der <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Datenschutzerklärung von Netlify</a>.</p>
+
+  <h2>4. Google Fonts</h2>
+  <p>Diese Website nutzt Google Fonts (Anbieter: Google LLC, USA) zur einheitlichen Darstellung von Schriftarten. Beim Laden der Seite wird eine Verbindung zu den Google-Servern hergestellt, dabei wird Ihre IP-Adresse übermittelt.</p>
+  <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer einheitlichen Darstellung). Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Datenschutzerklärung</a>.</p>
+
+  <h2>5. Google Maps</h2>
+  <p>Auf dieser Website ist eine Karte von Google Maps (Google LLC, USA) eingebunden. Bei Nutzung der Karte werden Daten an Google übertragen, unter anderem Ihre IP-Adresse und der Standort der aufgerufenen Seite.</p>
+  <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Datenschutzerklärung</a>.</p>
+
+  <h2>6. Cookies</h2>
+  <p>Diese Website setzt <strong>keine eigenen Cookies</strong>. Technisch notwendige Cookies können durch Drittanbieter (Netlify, Google) gesetzt werden, auf die wir keinen Einfluss haben.</p>
+
+  <h2>7. Kontaktaufnahme per Telefon</h2>
+  <p>Wenn Sie uns telefonisch kontaktieren, werden Ihre dabei übermittelten Daten (Rufnummer, Gesprächsinhalt) zur Bearbeitung Ihrer Anfrage gespeichert. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung) bzw. Art. 6 Abs. 1 lit. f DSGVO.</p>
+
+  <h2>8. Ihre Rechte</h2>
+  <p>Sie haben gegenüber uns folgende Rechte bezüglich Ihrer personenbezogenen Daten:</p>
+  <ul>
+    <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+    <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+    <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+    <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+    <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+    <li>Recht auf Widerspruch (Art. 21 DSGVO)</li>
+  </ul>
+  <p>Zur Geltendmachung Ihrer Rechte wenden Sie sich an: <a href="mailto:info@taj-mahal-poing.de">info@taj-mahal-poing.de</a></p>
+
+  <h2>9. Beschwerderecht</h2>
+  <p>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Die zuständige Behörde für Bayern ist:</p>
+  <p>
+    Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)<br>
+    Promenade 18, 91522 Ansbach<br>
+    <a href="https://www.lda.bayern.de" target="_blank" rel="noopener">www.lda.bayern.de</a>
+  </p>
+
+  <footer>
+    <a href="index.html">Startseite</a> &nbsp;·&nbsp;
+    <a href="impressum.html">Impressum</a> &nbsp;·&nbsp;
+    © 2026 Taj Mahal · INDIAN SPICE ROUTE GmbH
+  </footer>
+
+</div>
+</body>
+</html>
